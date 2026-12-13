@@ -59,7 +59,7 @@ func IoctlGetTermios(fd int, req uint) (*Termios, error) {
 }
 
 func IoctlSetTermios(fd int, req uint, value *Termios) error {
-	return Ioctl(fd, req, uintptr(unsafe.Pointer(&value)), uintptr(unsafe.Sizeof(*value)))
+	return Ioctl(fd, req, uintptr(unsafe.Pointer(value)), uintptr(unsafe.Sizeof(*value)))
 }
 
 func IoctlGetInt(fd int, req uint) (int, error) {
